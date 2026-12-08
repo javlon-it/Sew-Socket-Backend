@@ -1,12 +1,14 @@
 require('dotenv').config();
 const express = require("express")
+const cors = require("cors")
 const http = require("http")
 const { Server } = require("socket.io")
 const ConnectDB = require("./config/db")
 const app = express()
 
-const PORT = 8000
+const PORT = process.env.PORT || 8000
 ConnectDB()
+app.use(cors({ origin: ['https://socket-frontend-eight.vercel.app', 'http://localhost:5173'] }))
 app.use(express.json())
 
 const { login } = require("./controller/userController")
