@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/login'
+order: 4000
+body:
+  type: json
+  content: |-
+    {"username":"{{username}}","password":"{{fixture_password}}"}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('The registered account can log in', () => pm.response.to.have.status(200));
+      pm.test('Login restores the same identity', () => pm.expect(pm.response.json().userId).to.eql(pm.collectionVariables.get('user_id')));

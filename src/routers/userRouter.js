@@ -1,10 +1,10 @@
-const express = require("express")
-const router = express.Router()
+const express = require('express');
+const { createUser, getAllUsers, changePassword } = require('../controller/userController');
+const { requireSession, requireAdmin } = require('../auth/session');
 
-const { createUser, getAllUsers } = require("../controller/userController")
+const router = express.Router();
+router.post('/create', requireSession, requireAdmin, createUser);
+router.get('/all', requireSession, getAllUsers);
+router.post('/change-password', requireSession, requireAdmin, changePassword);
 
-router.post("/create" , createUser )
-router.get("/all", getAllUsers)
-
-
-module.exports = router
+module.exports = router;

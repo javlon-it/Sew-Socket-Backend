@@ -1,0 +1,29 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/register'
+order: 1000
+body:
+  type: json
+  content: |-
+    {"username":"  {{username}}  ","password":"{{fixture_password}}"}
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.set('username', `qa-${pm.variables.replaceIn('{{$guid}}')}`);
+  - type: afterResponse
+    code: |-
+      pm.test('Creates an account', () => pm.response.to.have.status(201));
+      const account = pm.response.json();
+      pm.test('Trims the name and assigns the user role', () => {
+        pm.expect(account.username).to.eql(pm.collectionVariables.get('username'));
+        pm.expect(account.role).to.eql('user');
+      });
+      pm.test('Returns a session without password fields', () => {
+        pm.expect(account.userId).to.be.a('string');
+        pm.expect(account.token).to.be.a('string');
+        pm.expect(account.expiresAt).to.be.above(Date.now());
+        pm.expect(account).not.to.have.property('password');
+        pm.expect(account).not.to.have.property('passwordHash');
+      });
+      pm.collectionVariables.set('user_id', account.userId);
+      pm.collectionVariables.set('token', account.token);

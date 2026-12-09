@@ -1,0 +1,8 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/user/all'
+order: 8000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Requires an active session', () => pm.response.to.have.status(401));

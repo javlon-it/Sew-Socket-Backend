@@ -3,8 +3,7 @@ const messageModel = require("../model/messageModel")
 const getMessages = async (req, res) => {
     try {
         const { receiverId } = req.params
-        const { userId } = req.query
-        if (!userId) return res.status(400).json({ message: "userId kiriting" })
+        const { userId } = req.session
 
         const messages = await messageModel.find({
             $or: [

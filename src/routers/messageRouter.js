@@ -1,7 +1,8 @@
-const express = require("express")
-const router = express.Router()
-const { getMessages } = require("../controller/messageController")
+const express = require('express');
+const { getMessages } = require('../controller/messageController');
+const { requireSession } = require('../auth/session');
 
-router.get("/:receiverId", getMessages)
+const router = express.Router();
+router.get('/:receiverId', requireSession, getMessages);
 
-module.exports = router
+module.exports = router;

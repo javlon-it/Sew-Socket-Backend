@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/register'
+order: 2000
+body:
+  type: json
+  content: |-
+    {"username":"{{username}}","password":"{{fixture_password}}"}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Rejects a duplicate username', () => pm.response.to.have.status(409));
+      pm.test('Returns a readable error', () => pm.expect(pm.response.json().message).to.be.a('string'));

@@ -1,0 +1,6 @@
+$kind: collection
+name: Sew Socket Registration
+description: Registration and login regression checks for a local backend with a disposable MongoDB database.
+variables:
+  base_url: 'http://127.0.0.1:8000'
+  fixture_password: 'registration-fixture-password'

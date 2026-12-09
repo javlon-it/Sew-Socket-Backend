@@ -1,17 +1,13 @@
-const mongsoose = require("mongoose")
-const dns = require("dns")
+const mongoose = require('mongoose');
+const dns = require('node:dns');
 
-// ISP DNS (nano.uz) Node.js dan SRV so'rovlarini bloklayapti — Google DNS ga o'tamiz
-dns.setServers(["8.8.8.8", "8.8.4.4"])
-
-const ConnectDB = async () => {
-    try {
-        await mongsoose.connect(process.env.MONGO_URI)
-        console.log(`MongoDb connect`);
-    } catch (error) {
-        console.log(error);
-        process.exit(1)
+async function ConnectDB() {
+    if (!process.env.MONGO_URI) throw new Error('MONGO_URI qiymatini sozlang.');
+    if (process.env.MONGO_DNS_SERVERS) {
+        dns.setServers(process.env.MONGO_DNS_SERVERS.split(',').map(server => server.trim()));
     }
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB ulandi.');
 }
 
-module.exports = ConnectDB
+module.exports = ConnectDB;

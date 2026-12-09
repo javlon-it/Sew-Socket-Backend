@@ -1,0 +1,12 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/register'
+order: 3000
+body:
+  type: json
+  content: |-
+    {"username":"validation-fixture","password":"short"}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Rejects a short password', () => pm.response.to.have.status(400));
