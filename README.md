@@ -8,6 +8,8 @@ Brauzerdan to‘g‘ridan-to‘g‘ri keladigan so‘rovlar uchun `CLIENT_ORIGIN
 
 MongoDB SRV so‘rovlariga maxsus DNS serverlari kerak bo‘lsa, ularning manzillarini `MONGO_DNS_SERVERS` orqali vergul bilan ajratib kiriting.
 
+Hosting bazasida admin hisobi kerak bo‘lsa, `ADMIN_BOOTSTRAP_NAME` va scrypt formatidagi `ADMIN_BOOTSTRAP_PASSWORD_HASH` environment qiymatlarini sozlang. Server hisob yo‘qligida bir marta yaratadi. Parolni admin paneldan keyinchalik o‘zgartirish mumkin.
+
 ## Hisob va chat API
 
 - `POST /register` — `{ "username": "ali", "password": "..." }`. Nom atrofi bo‘shliqlardan tozalanadi va 1–50 belgidan iborat bo‘lishi kerak. Parol 8–128 belgidan iborat bo‘lishi kerak. Muvaffaqiyatda `201` va `{ "userId", "username", "role", "token", "expiresAt" }` qaytadi. `expiresAt` Unix vaqtini millisekundda bildiradi. Yangi hisobning roli `user`. Band nom uchun `409`, yaroqsiz ma’lumot uchun `400` qaytadi.

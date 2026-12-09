@@ -69,6 +69,18 @@ async function start() {
     if (!process.env.JWT_SECRET?.trim()) throw new Error('JWT_SECRET qiymatini sozlang.');
     await ConnectDB();
     await User.init();
+    if (process.env.ADMIN_BOOTSTRAP_NAME && process.env.ADMIN_BOOTSTRAP_PASSWORD_HASH) {
+        const username = process.env.ADMIN_BOOTSTRAP_NAME;
+        if (!await User.exists({ username })) {
+            await User.create({
+                username,
+                passwordHash: process.env.ADMIN_BOOTSTRAP_PASSWORD_HASH,
+                role: 'admin',
+                registeredAt: new Date(),
+            });
+            console.log('Dastlabki admin hisobi yaratildi.');
+        }
+    }
     server.listen(port, process.env.HOST, () => console.log(`http://localhost:${port}`));
 }
 
